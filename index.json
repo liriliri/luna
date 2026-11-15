@@ -147,7 +147,7 @@
     "react": true,
     "vue": true,
     "dependencies": ["drag-selector"],
-    "version": "0.7.0",
+    "version": "0.7.1",
     "style": true,
     "icon": false,
     "test": true,
@@ -464,7 +464,8 @@
   },
   "window": {
     "icon": true,
-    "version": "0.1.1",
+    "vue": true,
+    "version": "0.2.0",
     "style": true,
     "test": true,
     "install": false,

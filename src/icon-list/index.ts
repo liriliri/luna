@@ -536,29 +536,17 @@ export default class IconList extends Component<IOptions> {
 
     const size = this.options.size + 16
     const columnCount = Math.max(1, Math.floor(containerWidth / (size + GAP)))
+    const gap = Math.floor((containerWidth - columnCount * size) / columnCount)
 
-    if (this.icons.length > columnCount) {
-      this.columnCount = columnCount
-      const gap = Math.floor(
-        (containerWidth - columnCount * size) / columnCount
-      )
-      $iconContainer.addClass(c('grid'))
-      $iconContainer.css({
-        gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-        gap: `${GAP}px ${gap}px`,
-        paddingLeft: `${gap / 2}px`,
-        paddingRight: `${gap / 2}px`,
-        paddingBottom: `${GAP}px`,
-      })
-    } else {
-      this.columnCount = this.displayIcons.length || 1
-      $iconContainer.rmClass(c('grid'))
-      $iconContainer.css({
-        gap: '0',
-        paddingLeft: `${GAP / 2}px`,
-        paddingRight: `${GAP / 2}px`,
-      })
-    }
+    this.columnCount = columnCount
+    $iconContainer.addClass(c('grid'))
+    $iconContainer.css({
+      gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+      gap: `${GAP}px ${gap}px`,
+      paddingLeft: `${gap / 2}px`,
+      paddingRight: `${gap / 2}px`,
+      paddingBottom: `${GAP}px`,
+    })
   }
   private render() {
     const { displayIcons, $iconContainer, iconContainer, container } = this

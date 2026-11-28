@@ -1,5 +1,4 @@
-import Emitter from 'licia/Emitter'
-import $ from 'licia/$'
+import LiciaComponent from 'licia/Component'
 import { classPrefix, getPlatform } from './util'
 import each from 'licia/each'
 import extend from 'licia/extend'
@@ -18,26 +17,21 @@ export interface IComponentOptions {
 
 export default class Component<
   Options extends IComponentOptions = any
-> extends Emitter {
+> extends LiciaComponent {
   c: (name: string) => string
-  container: HTMLElement
-  $container: $.$
   private subComponents: Component[] = []
   private compName: string
   private theme = ''
-  protected options: Required<Options>
+  declare options: Required<Options>
   constructor(
     container: Element,
     { compName }: IOptions,
     { theme: t = 'light' }: IComponentOptions = {}
   ) {
-    super()
+    super(container)
     this.compName = compName
     this.c = classPrefix(compName)
-    this.options = {} as Required<Options>
 
-    this.container = container as HTMLElement
-    this.$container = $(container)
     this.$container.addClass([
       `luna-${compName}`,
       this.c(`platform-${getPlatform()}`),
@@ -69,30 +63,8 @@ export default class Component<
         $container.rmClass(c)
       }
     })
-    $container.html('')
-    this.emit('destroy')
-    this.removeAllListeners()
     theme.off('change', this.onThemeChange)
-  }
-  setOption(name: string | Partial<Options>, val?: any) {
-    const options: any = this.options
-    let newOptions: any = {}
-    if (typeof name === 'string') {
-      newOptions[name] = val
-    } else {
-      newOptions = name
-    }
-    each(newOptions, (val, name: string) => {
-      const oldVal = options[name]
-      options[name] = val
-      if (val === oldVal) {
-        return
-      }
-      this.emit('changeOption', name, val, oldVal)
-    })
-  }
-  getOption(name: string) {
-    return (this.options as any)[name]
+    super.destroy()
   }
   addSubComponent(component: Component) {
     component.setOption('theme', this.options.theme)
@@ -109,7 +81,7 @@ export default class Component<
     defaults(options, defs)
     extend(this.options, options)
   }
-  protected find(selector: string) {
+  find(selector: string) {
     return this.$container.find(this.c(selector))
   }
   private setTheme(theme: string) {

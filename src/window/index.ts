@@ -3,10 +3,12 @@ import h from 'licia/h'
 import stripIndent from 'licia/stripIndent'
 import $ from 'licia/$'
 import isUrl from 'licia/isUrl'
+import isStr from 'licia/isStr'
 import uuid from 'licia/uuid'
 import types from 'licia/types'
 import each from 'licia/each'
 import max from 'licia/max'
+import isNum from 'licia/isNum'
 import isEmpty from 'licia/isEmpty'
 import pointerEvent from 'licia/pointerEvent'
 import { eventClient, exportCjs } from '../share/util'
@@ -33,6 +35,9 @@ export interface IOptions extends IComponentOptions {
   minHeight?: number
 }
 
+const MIN_WIDTH = 200
+const MIN_HEIGHT = 150
+
 let index = 0
 const windows: types.PlainObj<Window> = {}
 
@@ -52,12 +57,9 @@ const windows: types.PlainObj<Window> = {}
  */
 export default class Window extends Component<IOptions> {
   private $title: $.$
-  private $titleBar: $.$
   private $body: $.$
-  private $titleBarRight: $.$
   private $maximizeBtn: $.$
-  private $minimizeBtn: $.$
-  private $taskBarItem: $.$
+  private taskBarItem: Component
   private $resizer: $.$
   private startX = 0
   private startY = 0
@@ -69,38 +71,47 @@ export default class Window extends Component<IOptions> {
     super(h('div'), { compName: 'window' }, options)
     this.$container.addClass(this.c('hidden'))
 
-    this.initOptions(options, {
-      width: 800,
-      height: 600,
-      x: 0,
-      y: 0,
-      title: '',
-      content: '',
-      minWidth: 200,
-      minHeight: 150,
-    })
+    this.setup(
+      {
+        defaults: {
+          width: 800,
+          height: 600,
+          x: 0,
+          y: 0,
+          title: '',
+          content: '',
+          minWidth: MIN_WIDTH,
+          minHeight: MIN_HEIGHT,
+        },
+        events: {
+          [`${pointerEvent('down')} ${this.c('.title-bar-right')}`]:
+            this.onTitleBarRightDown,
+          [`${pointerEvent('down')} ${this.c('.title-bar')}`]: this.onMoveStart,
+          [`${pointerEvent('down')} ${this.c('.resizer')}`]: this.onResizeStart,
+          [`click ${this.c('.icon-close')}`]: this.destroy,
+          [`click ${this.c('.icon-minimize')}`]: this.onMinimize,
+          [`click ${this.c('.icon-maximize')}`]: this.onMaximize,
+          click: this.focus,
+        },
+      },
+      { ...options, theme: this.options.theme }
+    )
 
-    if (this.options.minWidth < 200) {
-      this.options.minWidth = 200
-    }
-    if (this.options.minHeight < 150) {
-      this.options.minHeight = 150
-    }
+    this.options.minWidth = max(this.options.minWidth, MIN_WIDTH)
+    this.options.minHeight = max(this.options.minHeight, MIN_HEIGHT)
 
     this.initTpl()
 
     this.$title = this.find('.title')
-    this.$titleBar = this.find('.title-bar')
-    this.$titleBarRight = this.find('.title-bar-right')
     this.$maximizeBtn = this.find('.icon-maximize')
-    this.$minimizeBtn = this.find('.icon-minimize')
     this.$body = this.find('.body')
     this.$resizer = this.find('.resizer')
-    this.$taskBarItem = this.createTaskBarItem()
+
+    const $desktop = this.createDesktop()
+    this.taskBarItem = this.createTaskBarItem($desktop)
 
     this.render()
 
-    const $desktop = this.createDesktop()
     $desktop.append(this.container)
 
     this.bindEvent()
@@ -116,7 +127,7 @@ export default class Window extends Component<IOptions> {
 
     this.isFocus = true
     this.$container.addClass(c('active')).css({ zIndex: index++ })
-    this.$taskBarItem.addClass(c('active'))
+    this.taskBarItem.$container.addClass(c('active'))
     each(windows, (window, id) => {
       if (id !== this.id) {
         window.blur()
@@ -145,7 +156,7 @@ export default class Window extends Component<IOptions> {
   }
   /** Remove the window. */
   destroy = () => {
-    this.$taskBarItem.remove()
+    this.taskBarItem.$container.remove()
     this.$container.remove()
     delete windows[this.id]
     super.destroy()
@@ -166,7 +177,7 @@ export default class Window extends Component<IOptions> {
     const { c } = this
     this.isFocus = false
     this.$container.rmClass(c('active'))
-    this.$taskBarItem.rmClass(c('active'))
+    this.taskBarItem.$container.rmClass(c('active'))
   }
   private moveTo(x: number, y: number) {
     this.$container.css({
@@ -176,11 +187,11 @@ export default class Window extends Component<IOptions> {
   }
   private resizeTo(width: number | string, height: number | string) {
     const { minWidth, minHeight } = this.options
-    if (typeof width === 'number' && width < minWidth) {
-      width = minWidth
+    if (isNum(width)) {
+      width = max(width, minWidth)
     }
-    if (typeof height === 'number' && height < minHeight) {
-      height = minHeight
+    if (isNum(height)) {
+      height = max(height, minHeight)
     }
 
     this.$container.css({
@@ -202,10 +213,7 @@ export default class Window extends Component<IOptions> {
     const deltaX = eventClient('x', e) - this.startX
     const deltaY = eventClient('y', e) - this.startY
     const newX = options.x + deltaX
-    let newY = options.y + deltaY
-    if (newY < 0) {
-      newY = 0
-    }
+    const newY = max(options.y + deltaY, 0)
     if (this.isMaximized) {
       if (deltaX > 10 || deltaY > 10) {
         const { x, width } = this.options
@@ -215,15 +223,13 @@ export default class Window extends Component<IOptions> {
         this.options.y = 0
         this.restore()
       }
+    } else if (updateOptions) {
+      this.setOption({
+        x: newX,
+        y: newY,
+      })
     } else {
-      if (updateOptions) {
-        this.setOption({
-          x: newX,
-          y: newY,
-        })
-      } else {
-        this.moveTo(newX, newY)
-      }
+      this.moveTo(newX, newY)
     }
   }
   private onMoveEnd = (e: any) => {
@@ -263,12 +269,10 @@ export default class Window extends Component<IOptions> {
     function checkDirection(direction: string) {
       switch (direction) {
         case 'e':
-          newWidth += deltaX
-          newWidth = max(minWidth, newWidth)
+          newWidth = max(newWidth + deltaX, minWidth)
           break
         case 's':
-          newHeight += deltaY
-          newHeight = max(minHeight, newHeight)
+          newHeight = max(newHeight + deltaY, minHeight)
           break
         case 'w':
           if (width - deltaX < minWidth) {
@@ -294,9 +298,7 @@ export default class Window extends Component<IOptions> {
       }
     }
 
-    for (let i = 0, len = action.length; i < len; i++) {
-      checkDirection(action[i])
-    }
+    each(action, checkDirection)
 
     if (updateOptions) {
       this.setOption({
@@ -319,9 +321,22 @@ export default class Window extends Component<IOptions> {
     $document.off(pointerEvent('up'), this.onResizeEnd)
     this.action = ''
   }
+  private onTitleBarRightDown = (e: any) => {
+    e.stopPropagation()
+    this.focus()
+  }
+  private onMinimize = (e: any) => {
+    e.stopPropagation()
+    this.minimize()
+  }
+  private onMaximize = () => {
+    if (this.isMaximized) {
+      this.restore()
+    } else {
+      this.maximize()
+    }
+  }
   private bindEvent() {
-    const { c } = this
-
     this.on('changeOption', (name: string) => {
       switch (name) {
         case 'content':
@@ -333,57 +348,36 @@ export default class Window extends Component<IOptions> {
       }
     })
 
-    this.$titleBarRight.on(pointerEvent('down'), (e) => {
-      e.stopPropagation()
-      this.focus()
-    })
-
-    this.$taskBarItem.on('click', this.show)
-
-    this.$resizer.on(pointerEvent('down'), this.onResizeStart)
-
-    this.$titleBar
-      .on('click', c('.icon-close'), this.destroy)
-      .on(pointerEvent('down'), this.onMoveStart)
-
-    this.$minimizeBtn.on('click', (e) => {
-      e.stopPropagation()
-      this.minimize()
-    })
-    this.$maximizeBtn.on('click', () => {
-      if (this.isMaximized) {
-        this.restore()
-      } else {
-        this.maximize()
-      }
-    })
-
-    this.$container.on('click', this.focus)
+    // The task bar item is outside the window container.
+    this.taskBarItem.listen('click', this.show)
   }
   private createDesktop() {
     const { c } = this
 
-    let $desktop = $(c('.desktop'))
-    if (($desktop as any).length > 0) {
-      return $desktop
+    const desktop = document.querySelector(c('.desktop'))
+    if (desktop) {
+      return $(desktop)
     }
 
-    const desktop = h(c('.desktop'))
-    $desktop = $(desktop)
+    const el = h(c('.desktop'))
+    const $desktop = $(el)
     $desktop.html(c('<div class="task-bar"></div>'))
-    document.body.appendChild(desktop)
+    document.body.appendChild(el)
     return $desktop
   }
-  private createTaskBarItem() {
+  private createTaskBarItem($desktop: $.$) {
     const { c } = this
-    const $desktop = this.createDesktop()
     const $taskBar = $desktop.find(c('.task-bar'))
 
-    const taskBarItem = h(c('.task-bar-item'))
-    const $taskBarItem = $(taskBarItem)
-    $taskBar.append(taskBarItem)
+    // The task bar item is a sub component,
+    // so it receives the theme of the window.
+    const taskBarItem = new Component(h(c('.task-bar-item')), {
+      compName: 'window-task-bar-item',
+    })
+    $taskBar.append(taskBarItem.container)
+    this.addSubComponent(taskBarItem)
 
-    return $taskBarItem
+    return taskBarItem
   }
   private render() {
     this.renderWindow()
@@ -393,7 +387,7 @@ export default class Window extends Component<IOptions> {
     const { options } = this
 
     this.$title.text(options.title)
-    this.$taskBarItem.attr('title', options.title)
+    this.taskBarItem.$container.attr('title', options.title)
 
     if (this.isMaximized) {
       this.moveTo(0, 0)
@@ -407,7 +401,7 @@ export default class Window extends Component<IOptions> {
     const { $body, options } = this
     let { content } = options
 
-    if (typeof content === 'string') {
+    if (isStr(content)) {
       if (isUrl(content)) {
         content = `<iframe src="${content}" frameborder="0"></iframe>`
       }
@@ -418,31 +412,30 @@ export default class Window extends Component<IOptions> {
     }
   }
   private initTpl() {
-    this.$container.html(
+    this.setHtml(
       this.c(stripIndent`
       <div class="title-bar">
         <div class="title-bar-left">
-          <div class="title"></div>
+          <div class="title"/>
         </div>
-        <div class="title-bar-center"></div>
+        <div class="title-bar-center"/>
         <div class="title-bar-right">
-          <span class="icon icon-minimize"></span>
-          <span class="icon icon-maximize"></span>
-          <span class="icon icon-close"></span>
+          <span class="icon icon-minimize"/>
+          <span class="icon icon-maximize"/>
+          <span class="icon icon-close"/>
         </div>
       </div>
-      <div class="body"></div>
+      <div class="body"/>
       <div class="resizer">
-        <span class="line line-e" data-action="e"></span>
-        <span class="line line-n" data-action="n"></span>
-        <span class="line line-w" data-action="w"></span>
-        <span class="line line-s" data-action="s"></span>
-        <span class="point point-ne" data-action="ne"></span>
-        <span class="point point-nw" data-action="nw"></span>
-        <span class="point point-sw" data-action="sw"></span>
-        <span class="point point-se" data-action="se"></span>
-      </div>
-      `)
+        <span class="line line-e" data-action="e"/>
+        <span class="line line-n" data-action="n"/>
+        <span class="line line-w" data-action="w"/>
+        <span class="line line-s" data-action="s"/>
+        <span class="point point-ne" data-action="ne"/>
+        <span class="point point-nw" data-action="nw"/>
+        <span class="point point-sw" data-action="sw"/>
+        <span class="point point-se" data-action="se"/>
+      </div>`)
     )
   }
 }

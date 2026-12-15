@@ -52,8 +52,10 @@ module.exports = function (
   const externals = {}
   each(dependencies, (dependency) => {
     const pkgName = 'luna-' + dependency
+    const globalName = 'Luna' + upperFirst(camelCase(dependency))
     externals[pkgName] = {
-      root: 'Luna' + upperFirst(camelCase(dependency)),
+      root: globalName,
+      var: globalName,
       commonjs: pkgName,
       commonjs2: pkgName,
       amd: pkgName,

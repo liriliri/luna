@@ -1,5 +1,5 @@
 {
-  "name": "markdown-viewer",
+  "name": "luna-markdown-viewer",
   "version": "0.1.0",
   "description": "Live markdown renderer",
   "dependencies": {
@@ -10,7 +10,6 @@
     "@types/markdown-it": "^12.2.3"
   },
   "luna": {
-    "install": true,
     "dependencies": [
       "syntax-highlighter",
       "gallery"

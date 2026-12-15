@@ -1,11 +1,10 @@
 {
-  "name": "audio-player",
+  "name": "luna-audio-player",
   "version": "0.3.0",
   "description": "Audio player",
   "luna": {
     "icon": true,
-    "react": true,
-    "install": true
+    "react": true
   },
   "dependencies": {
     "wavesurfer.js": "^7.10.1"

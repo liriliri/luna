@@ -54,7 +54,7 @@ Path aliases: `luna-<component>` → `src/<component>/index` (kept in sync by `l
 
 ```json
 {
-  "name": "icon-list",
+  "name": "luna-icon-list",
   "version": "0.4.0",
   "luna": {
     "react": true,
@@ -64,7 +64,9 @@ Path aliases: `luna-<component>` → `src/<component>/index` (kept in sync by `l
 }
 ```
 
-Flags: `react`, `vue`, `style`, `icon`, `test`, `install`, `dependencies` (other Luna packages → peerDeps when published).
+Flags: `react`, `vue`, `style`, `icon`, `test`, `dependencies` (other Luna packages → peerDeps when published).
+
+Component manifests are npm workspaces (`workspaces: ["src/*"]` in the root `package.json`), named `luna-<component>` to match the published package. Third-party deps go in the component `dependencies` and are installed once at the repo root — never run `npm install` inside `src/<component>`.
 
 ### Documentation
 
@@ -84,13 +86,12 @@ Flags: `react`, `vue`, `style`, `icon`, `test`, `install`, `dependencies` (other
 | `luna test [component]` | Karma tests |
 | `luna build [component]` | Webpack UMD + `tsc` CJS/ESM → `dist/` |
 | `luna dev <component>` | Watch rebuild for one component |
-| `luna install` | `npm install` in component folders that need it |
 | `luna update` | Refresh `index.json` + `tsconfig` paths |
 | `luna genIcon` / `genAsset` | Icon CSS / inlined asset modules |
 
 Omit `[component]` to run over all packages (topo-sorted by `luna.dependencies`).
 
-Root scripts: `npm run dev` (Storybook `:8080`), `npm run ci` (install + lint + test), `npm run genTheme`.
+Root scripts: `npm run dev` (Storybook `:8080`), `npm run ci` (lint + test), `npm run genTheme`.
 
 ## Conventions for agents
 

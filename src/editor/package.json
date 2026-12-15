@@ -1,12 +1,11 @@
 {
-  "name": "editor",
+  "name": "luna-editor",
   "version": "0.1.0",
   "description": "Wysiwyg editor",
   "dependencies": {
     "markdown-it": "^12.3.2"
   },
   "luna": {
-    "icon": true,
-    "install": true
+    "icon": true
   }
 }

@@ -27,7 +27,6 @@ jobs:
       - run: |
           npm i
           npm link
-          luna install
           luna build ${{ github.event.inputs.component }}
       - working-directory: dist
         run: |

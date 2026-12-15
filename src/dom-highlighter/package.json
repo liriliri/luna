@@ -1,11 +1,8 @@
 {
-  "name": "dom-highlighter",
+  "name": "luna-dom-highlighter",
   "version": "1.0.2",
   "description": "Highlighter for html elements",
   "dependencies": {
     "path2d-polyfill": "^1.2.3"
-  },
-  "luna": {
-    "install": true
   }
 }

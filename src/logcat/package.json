@@ -1,5 +1,5 @@
 {
-  "name": "logcat",
+  "name": "luna-logcat",
   "version": "0.6.3",
   "description": "Android logcat viewer",
   "luna": {

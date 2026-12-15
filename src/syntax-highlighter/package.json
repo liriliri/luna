@@ -1,12 +1,11 @@
 {
-  "name": "syntax-highlighter",
+  "name": "luna-syntax-highlighter",
   "version": "1.0.0",
   "description": "Syntax highlighter using highlightjs",
   "dependencies": {
     "highlight.js": "^11.4.0"
   },
   "luna": {
-    "install": true,
     "dependencies": [
       "text-viewer"
     ]

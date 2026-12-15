@@ -1,5 +1,5 @@
 {
-  "name": "lrc-player",
+  "name": "luna-lrc-player",
   "version": "0.1.0",
   "description": "Play lyrics in LRC format",
   "luna": {

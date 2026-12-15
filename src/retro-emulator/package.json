@@ -1,5 +1,5 @@
 {
-  "name": "retro-emulator",
+  "name": "luna-retro-emulator",
   "version": "0.1.1",
   "description": "Retro emulator using libretro",
   "luna": {

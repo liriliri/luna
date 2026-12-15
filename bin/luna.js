@@ -48,12 +48,6 @@ const test = wrap(async function (component, options) {
   await runScript('karma', args)
 }, 'test')
 
-const install = wrap(async function (component) {
-  await runScript('npm', ['install'], {
-    cwd: resolve(`../src/${component}/`),
-  })
-}, 'install')
-
 const lint = wrap(async function (component) {
   await runScript('eslint', [`src/${component}/**/*.ts`])
 })
@@ -134,11 +128,6 @@ program
   .option('--no-headless', 'do not use headless mode')
   .description('run test')
   .action(test)
-
-program
-  .command('install [component]')
-  .description('install dependencies')
-  .action(install)
 
 program.command('update').description('update index.json').action(update)
 

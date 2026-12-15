@@ -1,5 +1,5 @@
 {
-  "name": "music-player",
+  "name": "luna-music-player",
   "version": "1.0.0",
   "description": "Music player",
   "dependencies": {
@@ -10,7 +10,6 @@
   },
   "luna": {
     "icon": true,
-    "react": true,
-    "install": true
+    "react": true
   }
 }

@@ -20,7 +20,6 @@ jobs:
       run: |
         npm i
         npm link
-        luna install
         npm run build
         npm run build:storybook
         mkdir -p ../../liriliri/luna

@@ -1,5 +1,5 @@
 {
-  "name": "performance-monitor",
+  "name": "luna-performance-monitor",
   "version": "1.2.2",
   "description": "Realtime counter used for displaying cpu, fps metrics",
   "luna": {

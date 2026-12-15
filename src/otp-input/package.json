@@ -1,5 +1,5 @@
 {
-  "name": "otp-input",
+  "name": "luna-otp-input",
   "version": "0.1.1",
   "description": "One time password input",
   "luna": {

@@ -1,5 +1,5 @@
 {
-  "name": "text-viewer",
+  "name": "luna-text-viewer",
   "version": "0.3.0",
   "description": "Text viewer with line number",
   "luna": {

@@ -1,10 +1,9 @@
 {
-  "name": "file-list",
+  "name": "luna-file-list",
   "version": "0.6.0",
   "description": "List files in the directory",
   "luna": {
     "react": true,
-    "install": true,
     "dependencies": [
       "data-grid",
       "icon-list"

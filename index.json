@@ -2,7 +2,6 @@
   "audio-player": {
     "icon": true,
     "react": true,
-    "install": true,
     "version": "0.3.0",
     "style": true,
     "test": true,
@@ -13,7 +12,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -22,13 +20,11 @@
     "version": "0.4.0",
     "style": true,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
   "chart": {
     "style": false,
-    "install": true,
     "version": "0.1.0",
     "icon": false,
     "test": true,
@@ -40,7 +36,6 @@
     "version": "0.1.0",
     "style": true,
     "icon": false,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -50,7 +45,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "console": {
@@ -59,7 +53,6 @@
     "version": "1.3.6",
     "style": true,
     "test": true,
-    "install": false,
     "react": false
   },
   "cropper": {
@@ -68,7 +61,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "danmaku": {
@@ -76,7 +68,6 @@
     "version": "0.1.0",
     "style": true,
     "icon": false,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -86,11 +77,9 @@
     "dependencies": ["menu"],
     "version": "2.1.1",
     "style": true,
-    "test": true,
-    "install": false
+    "test": true
   },
   "dom-highlighter": {
-    "install": true,
     "version": "1.0.2",
     "style": true,
     "icon": false,
@@ -104,7 +93,6 @@
     "version": "1.8.4",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "drag-selector": {
@@ -112,13 +100,11 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
   "editor": {
     "icon": true,
-    "install": true,
     "version": "0.1.0",
     "style": true,
     "test": true,
@@ -127,7 +113,6 @@
   },
   "file-list": {
     "react": true,
-    "install": true,
     "dependencies": ["data-grid", "icon-list"],
     "version": "0.6.0",
     "style": true,
@@ -140,8 +125,7 @@
     "dependencies": ["carousel", "image-viewer", "toolbar"],
     "version": "1.1.2",
     "style": true,
-    "test": true,
-    "install": false
+    "test": true
   },
   "icon-list": {
     "react": true,
@@ -150,8 +134,7 @@
     "version": "0.7.1",
     "style": true,
     "icon": false,
-    "test": true,
-    "install": false
+    "test": true
   },
   "image-list": {
     "vue": true,
@@ -160,7 +143,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false
   },
   "image-viewer": {
@@ -169,7 +151,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "json-editor": {
@@ -177,7 +158,6 @@
     "version": "0.1.0",
     "style": true,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -186,7 +166,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -196,7 +175,6 @@
     "version": "0.1.0",
     "icon": false,
     "test": true,
-    "install": false,
     "react": false
   },
   "logcat": {
@@ -205,15 +183,13 @@
     "version": "0.6.3",
     "style": true,
     "icon": false,
-    "test": true,
-    "install": false
+    "test": true
   },
   "lrc-player": {
     "test": false,
     "version": "0.1.0",
     "style": true,
     "icon": false,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -223,11 +199,9 @@
     "version": "0.1.0",
     "style": true,
     "test": true,
-    "install": false,
     "react": false
   },
   "markdown-viewer": {
-    "install": true,
     "dependencies": ["syntax-highlighter", "gallery"],
     "version": "0.1.0",
     "style": true,
@@ -241,15 +215,13 @@
     "react": true,
     "version": "0.5.1",
     "icon": false,
-    "test": true,
-    "install": false
+    "test": true
   },
   "menu": {
     "icon": true,
     "version": "0.2.0",
     "style": true,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -259,7 +231,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false
   },
   "modal": {
@@ -268,13 +239,11 @@
     "version": "1.3.3",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "music-player": {
     "icon": true,
     "react": true,
-    "install": true,
     "version": "1.0.0",
     "style": true,
     "test": true,
@@ -286,7 +255,6 @@
     "version": "0.2.1",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "notification": {
@@ -294,7 +262,6 @@
     "version": "0.3.3",
     "style": true,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -304,7 +271,6 @@
     "version": "0.3.2",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "otp-input": {
@@ -313,7 +279,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "painter": {
@@ -322,8 +287,7 @@
     "react": true,
     "version": "0.5.0",
     "style": true,
-    "test": true,
-    "install": false
+    "test": true
   },
   "path-bar": {
     "icon": true,
@@ -331,7 +295,6 @@
     "version": "0.3.0",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "performance-monitor": {
@@ -340,7 +303,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "retro-emulator": {
@@ -348,7 +310,6 @@
     "version": "0.1.1",
     "style": true,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -358,7 +319,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false
   },
   "scrollbar": {
@@ -367,11 +327,9 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "setting": {
-    "install": true,
     "react": true,
     "version": "2.0.2",
     "style": true,
@@ -386,7 +344,6 @@
     "test": false,
     "version": "0.6.0",
     "style": true,
-    "install": false,
     "dependencies": []
   },
   "split-pane": {
@@ -396,11 +353,9 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "syntax-highlighter": {
-    "install": true,
     "dependencies": ["text-viewer"],
     "version": "1.0.0",
     "style": true,
@@ -414,7 +369,6 @@
     "version": "0.4.3",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "tag-input": {
@@ -422,7 +376,6 @@
     "version": "0.1.0",
     "style": true,
     "icon": false,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -432,7 +385,6 @@
     "version": "0.3.0",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "toolbar": {
@@ -441,7 +393,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "video-player": {
@@ -450,7 +401,6 @@
     "version": "1.1.5",
     "style": true,
     "test": true,
-    "install": false,
     "dependencies": []
   },
   "virtual-list": {
@@ -458,7 +408,6 @@
     "style": true,
     "icon": false,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   },
@@ -468,7 +417,6 @@
     "version": "0.3.0",
     "style": true,
     "test": true,
-    "install": false,
     "react": false,
     "dependencies": []
   }

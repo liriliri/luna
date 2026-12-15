@@ -1,9 +1,8 @@
 {
-  "name": "chart",
+  "name": "luna-chart",
   "version": "0.1.0",
   "description": "HTML5 charts",
   "luna": {
-    "style": false,
-    "install": true
+    "style": false
   }
 }

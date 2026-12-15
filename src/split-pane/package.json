@@ -1,5 +1,5 @@
 {
-  "name": "split-pane",
+  "name": "luna-split-pane",
   "version": "0.4.1",
   "description": "A component for creating resizable split panes",
   "luna": {

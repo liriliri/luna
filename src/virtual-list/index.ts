@@ -48,9 +48,18 @@ export default class VirtualList extends Component<IOptions> {
   constructor(container: HTMLElement, options: IOptions = {}) {
     super(container, { compName: 'virtual-list' }, options)
 
-    this.initOptions(options, {
-      autoScroll: false,
-    })
+    this.setup(
+      {
+        defaults: {
+          autoScroll: false,
+        },
+        events: {
+          scroll: this.onScroll,
+          click: () => (this.isAtBottom = false),
+        },
+      },
+      options
+    )
 
     this.initTpl()
 
@@ -60,8 +69,6 @@ export default class VirtualList extends Component<IOptions> {
     this.fakeEl = this.$fakeEl.get(0) as HTMLElement
     this.$space = this.find('.items-space')
     this.space = this.$space.get(0) as HTMLElement
-
-    this.bindEvent()
   }
   /** Clear all items. */
   clear() {
@@ -112,6 +119,18 @@ export default class VirtualList extends Component<IOptions> {
     if (!this.updateTimer) {
       this._update()
     }
+  }
+  destroy() {
+    if (this.updateTimer) {
+      clearTimeout(this.updateTimer)
+      this.updateTimer = null
+    }
+    if (this.scrollTimer) {
+      clearTimeout(this.scrollTimer)
+      this.scrollTimer = null
+    }
+
+    super.destroy()
   }
   private reset() {
     this.items = []
@@ -172,11 +191,6 @@ export default class VirtualList extends Component<IOptions> {
     this.spaceWidth = width
     this.space.style.height = height + 'px'
     this.space.style.width = width + 'px'
-  }
-  private bindEvent() {
-    this.$container
-      .on('scroll', this.onScroll)
-      .on('click', () => (this.isAtBottom = false))
   }
   private render = throttle(
     ({ topTolerance = 500, bottomTolerance = 500 } = {}) => {

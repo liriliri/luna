@@ -44,7 +44,7 @@ Path aliases: `luna-<component>` → `src/<component>/index` (kept in sync by `l
 ## Component architecture
 
 1. **Vanilla class first** — extend `src/share/Component.ts` (Emitter: `on` / `emit` / `off`).
-2. **Options** — declare `IOptions`, `this.initOptions(options, defaults)`, handle updates in `changeOption`.
+2. **Options** — declare `IOptions`, then call `this.setup({ defaults, option, events }, options)` in the constructor. The base class keeps `theme` alive, so never pass it by hand. Handle runtime updates in `option` callbacks or `changeOption`.
 3. **DOM** — `this.c(...)` for prefixed classes, `this.find('.foo')` for queries; use `licia/$` / `licia/h`.
 4. **Lifecycle** — `destroy()` must clean listeners, timers, and subcomponents (`addSubComponent`).
 5. **Export** — end `index.ts` with `exportCjs(module, Class)`.
@@ -98,6 +98,7 @@ Root scripts: `npm run dev` (Storybook `:8080`), `npm run ci` (lint + test), `np
 - Prefer **licia** utilities over hand-rolled helpers.
 - Match an existing similar component before inventing patterns.
 - Expose behavior via `IOptions` / `setOption`; React props mirror options plus events / `onCreate`.
+- Initialize options with `this.setup(...)`, not the deprecated `initOptions(...)`. Migrate a component by swapping `this.initOptions(options, defaults)` for `this.setup({ defaults }, options)` — the second argument is the user options, and `defaults` now lives under the `defaults` key. Unlike `initOptions`, `setup` does not back-fill the user's options object in place, so read option values from `this.options`, never from the constructor argument.
 - Theme with `src/share/mixin` + `theme-var` (`.theme-light` / `.theme-dark`).
 - After edits: always `luna format <component>`; if JSDoc/API changed, also `luna doc <component>`.
 - Change only the component you are working on.

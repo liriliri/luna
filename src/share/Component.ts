@@ -6,6 +6,7 @@ import defaults from 'licia/defaults'
 import remove from 'licia/remove'
 import theme from 'licia/theme'
 import startWith from 'licia/startWith'
+import types from 'licia/types'
 
 interface IOptions {
   compName: string
@@ -13,6 +14,12 @@ interface IOptions {
 
 export interface IComponentOptions {
   theme?: string
+}
+
+export interface ISetupConfig {
+  defaults?: any | (() => any)
+  option?: types.PlainObj<(val: any, oldVal?: any) => void>
+  events?: types.PlainObj<types.AnyFn>
 }
 
 export default class Component<
@@ -54,6 +61,11 @@ export default class Component<
 
     this.setOption('theme', t)
   }
+  /** Initialize options and bind events, theme is preserved. */
+  setup(config: ISetupConfig = {}, options: Partial<Options> = {}) {
+    super.setup(config, { theme: this.options.theme, ...options })
+    return this
+  }
   destroy() {
     this.destroySubComponents()
     const { $container } = this
@@ -77,6 +89,7 @@ export default class Component<
     each(this.subComponents, (component) => component.destroy())
     this.subComponents = []
   }
+  /** @deprecated Use setup instead. */
   protected initOptions(options: Options, defs: any = {}) {
     defaults(options, defs)
     extend(this.options, options)

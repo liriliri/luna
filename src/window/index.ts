@@ -94,7 +94,7 @@ export default class Window extends Component<IOptions> {
           click: this.focus,
         },
       },
-      { ...options, theme: this.options.theme }
+      options
     )
 
     this.options.minWidth = max(this.options.minWidth, MIN_WIDTH)

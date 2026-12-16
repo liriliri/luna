@@ -1,3 +1,10 @@
+## 1.2.0 (16 Dec 2026)
+
+* feat: support theme
+* fix: ignore empty url
+* fix: release hotkey and timer on destroy
+* refactor: use setup to initialize options
+
 ## 1.1.5 (28 Aug 2025)
 
 * fix: duration display error when exceeds 1 hour

@@ -15,6 +15,7 @@ const LunaVideoPlayer: FC<IVideoPlayerProps> = (props) => {
 
   useEffect(() => {
     videoPlayerRef.current = new VideoPlayer(containerRef.current!, {
+      theme: props.theme,
       url: props.url,
       hotkey: props.hotkey,
     })
@@ -23,7 +24,7 @@ const LunaVideoPlayer: FC<IVideoPlayerProps> = (props) => {
     return () => videoPlayerRef.current?.destroy()
   }, [])
 
-  each(['url'], (key: keyof IVideoPlayerProps) => {
+  each(['theme', 'url'], (key: keyof IVideoPlayerProps) => {
     useOption<VideoPlayer, IVideoPlayerProps>(videoPlayerRef, key, props[key])
   })
 

@@ -13,7 +13,6 @@ import pointerEvent from 'licia/pointerEvent'
 import { eventPage, exportCjs, mediaDurationFormat } from '../share/util'
 import Component, { IComponentOptions } from '../share/Component'
 import ResizeSensor from 'licia/ResizeSensor'
-import nextTick from 'licia/nextTick'
 import isNaN from 'licia/isNaN'
 
 const $document = $(document as any)
@@ -82,12 +81,34 @@ export default class VideoPlayer extends Component<IOptions> {
   private autoHideTimer: any = 0
   private resizeSensor: ResizeSensor
   constructor(container: Element, options: IOptions = {}) {
-    super(container, { compName: 'video-player' })
+    super(container, { compName: 'video-player' }, options)
 
-    this.initOptions(options, {
-      url: '',
-      hotkey: true,
-    })
+    this.setup(
+      {
+        defaults: {
+          url: '',
+          hotkey: true,
+        },
+        option: {
+          url: this.updateUrl,
+        },
+        events: {
+          [`click ${this.c('.play')}`]: this.togglePlay,
+          [`click ${this.c('.controller-top')}`]: this.onBarClick,
+          [`${pointerEvent('down')} ${this.c('.controller-top')}`]:
+            this.onBarDragStart,
+          [`click ${this.c('.icon-fullscreen')}`]: this.toggleFullscreen,
+          [`click ${this.c('.icon-pip')}`]: this.togglePip,
+          [`click ${this.c('.icon-camera')}`]: this.captureScreenshot,
+          [`click ${this.c('.volume-controller')}`]: this.onVolumeClick,
+          [`${pointerEvent('down')} ${this.c('.volume-controller')}`]:
+            this.onVolumeDragStart,
+          [`click ${this.c('.video')}`]: this.togglePlay,
+          mousemove: this.onMouseMove,
+        },
+      },
+      options
+    )
 
     const { video } = this
 
@@ -114,9 +135,7 @@ export default class VideoPlayer extends Component<IOptions> {
     this.resizeSensor = new ResizeSensor(this.container)
     this.bindEvent()
 
-    if (options.url) {
-      this.video.src = options.url
-    }
+    this.updateUrl(this.options.url)
   }
   /** Play video. */
   play() {
@@ -137,7 +156,13 @@ export default class VideoPlayer extends Component<IOptions> {
   destroy() {
     this.pause()
     this.resizeSensor.destroy()
-    this.$container.off('mousemove', this.onMouseMove)
+    this.unbindHotkey()
+
+    if (this.autoHideTimer) {
+      clearTimeout(this.autoHideTimer)
+      this.autoHideTimer = 0
+    }
+
     super.destroy()
   }
   /** Seek to specified time. */
@@ -163,6 +188,42 @@ export default class VideoPlayer extends Component<IOptions> {
 
     this.$volumeBarFill.css('width', percentage * 100 + '%')
     this.$volumeIcon.attr('class', this.c('icon icon-' + this.getVolumeIcon()))
+  }
+  private unbindHotkey() {
+    const options = { element: this.container }
+    hotkey.off('space', options, this.togglePlay)
+    hotkey.off('left', options, this.onSeekBackward)
+    hotkey.off('right', options, this.onSeekForward)
+    hotkey.off('up', options, this.onVolumeUp)
+    hotkey.off('down', options, this.onVolumeDown)
+  }
+  private onSeekBackward = () => {
+    this.seek(this.video.currentTime - 5)
+  }
+  private onSeekForward = () => {
+    this.seek(this.video.currentTime + 5)
+  }
+  private onVolumeUp = () => {
+    this.volume(this.video.volume + 0.1)
+  }
+  private onVolumeDown = () => {
+    this.volume(this.video.volume - 0.1)
+  }
+  private updateUrl = (url: string) => {
+    if (!url) {
+      return
+    }
+
+    this.pause()
+    this.seek(0)
+
+    const { video } = this
+    const isSameUrl = video.getAttribute('src') === url
+    video.src = url
+    // Setting the same src does not restart the loading.
+    if (isSameUrl) {
+      video.load()
+    }
   }
   private captureScreenshot = () => {
     const { video } = this
@@ -235,20 +296,7 @@ export default class VideoPlayer extends Component<IOptions> {
     }
   }
   private bindEvent() {
-    const { c, container, $container } = this
-
-    this.$controller
-      .on('click', c('.play'), this.togglePlay)
-      .on('click', c('.controller-top'), this.onBarClick)
-      .on(pointerEvent('down'), c('.controller-top'), this.onBarDragStart)
-      .on('click', c('.icon-fullscreen'), this.toggleFullscreen)
-      .on('click', c('.icon-pip'), this.togglePip)
-      .on('click', c('.icon-camera'), this.captureScreenshot)
-      .on('click', c('.volume-controller'), this.onVolumeClick)
-      .on(pointerEvent('down'), c('.volume-controller'), this.onVolumeDragStart)
-
-    this.$container.on('mousemove', this.onMouseMove)
-    this.$video.on('click', this.togglePlay)
+    const { container, $container } = this
 
     each(videoEvents, (event) => {
       this.video.addEventListener(
@@ -269,35 +317,14 @@ export default class VideoPlayer extends Component<IOptions> {
     this.resizeSensor.addListener(this.onResize)
     this.onResize()
 
-    this.on('changeOption', (name, val) => {
-      switch (name) {
-        case 'url':
-          this.pause()
-          this.seek(0)
-          nextTick(() => {
-            this.video.src = val
-            this.video.load()
-          })
-          break
-      }
-    })
-
     if (this.options.hotkey) {
       $container.attr('tabindex', '-1')
       const options = { element: container }
       hotkey.on('space', options, this.togglePlay)
-      hotkey.on('left', options, () => {
-        this.seek(this.video.currentTime - 5)
-      })
-      hotkey.on('right', options, () => {
-        this.seek(this.video.currentTime + 5)
-      })
-      hotkey.on('up', options, () => {
-        this.volume(this.video.volume + 0.1)
-      })
-      hotkey.on('down', options, () => {
-        this.volume(this.video.volume - 0.1)
-      })
+      hotkey.on('left', options, this.onSeekBackward)
+      hotkey.on('right', options, this.onSeekForward)
+      hotkey.on('up', options, this.onVolumeUp)
+      hotkey.on('down', options, this.onVolumeDown)
     }
   }
   private toggleFullscreen = () => {

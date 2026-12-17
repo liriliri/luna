@@ -69,6 +69,7 @@ UI library.
 * [split-pane](./src/split-pane/README.md): A component for creating resizable split panes.
 * [syntax-highlighter](./src/syntax-highlighter/README.md): Syntax highlighter using highlightjs.
 * [tab](./src/tab/README.md): Easy tabs.
+* [tag-input](./src/tag-input/README.md): Lightweight tags input.
 * [text-viewer](./src/text-viewer/README.md): Text viewer with line number.
 * [toolbar](./src/toolbar/README.md): Application toolbar.
 * [video-player](./src/video-player/README.md): Video player.

@@ -1,0 +1,80 @@
+@use '../share/mixin' as *;
+@use '../share/theme' as *;
+
+.luna-tag-input {
+  @include component(true);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid;
+  border-radius: 6px;
+  cursor: text;
+  &:has(.input:disabled) {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+.tags {
+  display: contents;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0 3px 0 8px;
+  border-radius: 4px;
+  line-height: 24px;
+  background: rgba(128, 128, 128, 0.16);
+  span {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+.input,
+.remove {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+}
+.input {
+  flex: 1 1 90px;
+  min-width: 0;
+  height: 24px;
+  outline: none;
+}
+.remove {
+  margin-left: 4px;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  border-radius: 3px;
+  &:enabled {
+    cursor: pointer;
+  }
+  &:enabled:hover {
+    background: rgba(128, 128, 128, 0.25);
+  }
+}
+@each $theme in ('light', 'dark') {
+  .theme-#{$theme} {
+    @include theme-vars(
+      (
+        border-color: color-border,
+        background-color: color-bg-container,
+        color: color-text,
+      ),
+      $theme
+    );
+    &:focus-within {
+      @include theme-var(border-color, color-primary, $theme);
+    }
+  }
+}

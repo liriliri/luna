@@ -372,11 +372,11 @@
     "dependencies": []
   },
   "tag-input": {
-    "test": false,
+    "test": true,
     "version": "0.1.0",
     "style": true,
-    "icon": false,
-    "react": false,
+    "icon": true,
+    "react": true,
     "dependencies": []
   },
   "text-viewer": {

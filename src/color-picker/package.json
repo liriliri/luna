@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Color picker",
   "luna": {
-    "test": false
+    "react": true,
+    "test": true
   }
 }

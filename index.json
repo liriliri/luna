@@ -32,11 +32,11 @@
     "dependencies": []
   },
   "color-picker": {
-    "test": false,
+    "react": true,
+    "test": true,
     "version": "0.1.0",
     "style": true,
     "icon": false,
-    "react": false,
     "dependencies": []
   },
   "command-palette": {
@@ -372,11 +372,11 @@
     "dependencies": []
   },
   "tag-input": {
-    "test": true,
-    "version": "0.1.0",
-    "style": true,
     "icon": true,
     "react": true,
+    "version": "0.1.0",
+    "style": true,
+    "test": true,
     "dependencies": []
   },
   "text-viewer": {

@@ -1,17 +1,33 @@
 @use '../share/mixin' as mixin;
 @use '../share/theme' as theme;
 
+@mixin checkerboard($bg, $square) {
+  background-color: $bg;
+  background-image: linear-gradient(45deg, $square 25%, transparent 25%),
+    linear-gradient(-45deg, $square 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, $square 75%),
+    linear-gradient(-45deg, transparent 75%, $square 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
 .luna-color-picker {
-  border: 1px solid theme.$color-border;
-  touch-action: none;
-  width: 225px;
+  width: 268px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.12);
   @include mixin.component();
 }
 
 .saturation {
   position: relative;
-  padding-bottom: 55%;
-  overflow: hidden;
+  height: 158px;
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px theme.$color-primary;
+  }
 }
 
 .saturation-white,
@@ -30,36 +46,231 @@
 
 .saturation-pointer {
   position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 6px;
-  transform: translate(-6px, -6px);
-  box-shadow: rgb(255, 255, 255) 0px 0px 0px 1px inset;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
 }
 
 .body {
-  padding: 16px 16px 12px;
+  padding: 12px;
 }
 
 .controls {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.color {
-  width: 32px;
+.sliders {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.swatch-container {
-  margin-top: 6px;
-  width: 16px;
-  height: 16px;
-  border-radius: 8px;
+.preview {
   position: relative;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 6px;
   overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
-.swatch {
+.preview-color {
+  position: absolute;
+  inset: 0;
+}
+
+.fields {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.format {
+  position: relative;
+  flex: none;
+  &:after {
+    content: '';
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    margin-top: -2px;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid;
+    pointer-events: none;
+  }
+}
+
+.format-select {
+  appearance: none;
+  height: 26px;
+  min-width: 54px;
+  padding: 0 20px 0 6px;
+  font-size: 11px;
+  line-height: 1;
+  border: 1px solid;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+}
+
+.inputs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid;
+  border-radius: 4px;
+  &:focus-within {
+    border-color: theme.$color-primary;
+  }
+}
+
+.label {
+  flex: none;
+  margin-right: 3px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.input {
   width: 100%;
-  height: 100%;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  text-align: right;
+}
+
+.hue,
+.alpha {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+
+.hue {
+  background: linear-gradient(
+    to right,
+    #f00 0%,
+    #ff0 16.66%,
+    #0f0 33.33%,
+    #0ff 50%,
+    #00f 66.66%,
+    #f0f 83.33%,
+    #f00 100%
+  );
+  &:focus-visible {
+    box-shadow: 0 0 0 2px theme.$color-primary;
+  }
+}
+
+.alpha {
+  overflow: visible;
+  &:focus-visible {
+    box-shadow: 0 0 0 2px theme.$color-primary;
+  }
+}
+
+.alpha-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+}
+
+.hue-pointer,
+.alpha-pointer {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@each $theme in ('light', 'dark') {
+  .theme-#{$theme} {
+    @include mixin.theme-vars(
+      (
+        border-color: color-border,
+        color: color-text,
+      ),
+      $theme
+    );
+    .preview,
+    .alpha {
+      @if $theme == 'dark' {
+        @include checkerboard(#1f1f1f, #3a3a3a);
+      } @else {
+        @include checkerboard(#fff, #d9d9d9);
+      }
+    }
+    .format:after {
+      @include mixin.theme-var(border-top-color, color-text-tertiary, $theme);
+    }
+    .label {
+      @include mixin.theme-var(color, color-text-tertiary, $theme);
+    }
+    .field {
+      @include mixin.theme-vars(
+        (
+          border-color: color-border,
+          background-color: color-bg-container,
+        ),
+        $theme
+      );
+    }
+    .format-select {
+      @include mixin.theme-vars(
+        (
+          border-color: color-border,
+          background-color: color-bg-container,
+          color: color-text,
+        ),
+        $theme
+      );
+    }
+  }
 }

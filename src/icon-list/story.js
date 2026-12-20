@@ -1,4 +1,3 @@
-import 'luna-icon-list.css'
 import story from '../share/story'
 import IconList from 'luna-icon-list.js'
 import readme from './README.md'

@@ -1,0 +1,322 @@
+@use '../share/mixin' as mixin;
+@use '../share/theme' as theme;
+
+.luna-param-panel {
+  width: 268px;
+  border: 1px solid;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.12);
+  @include mixin.component();
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  padding: 4px 0;
+}
+
+.luna-param-panel-global {
+  position: fixed;
+  top: 8px;
+  right: 8px;
+  z-index: 999;
+  .body {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 3px 12px;
+}
+
+.label {
+  flex: none;
+  width: 84px;
+  font-size: 12px;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.control {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.text-input,
+.number-input {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  font-size: 12px;
+  line-height: 22px;
+  text-align: right;
+  border: 1px solid;
+  border-radius: 3px;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  &:focus {
+    border-color: theme.$color-primary;
+  }
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  @include mixin.select();
+  select {
+    width: 100%;
+    height: 24px;
+    font-size: 12px;
+    line-height: 22px;
+    text-align: right;
+  }
+}
+
+.checkbox {
+  flex: none;
+  @include mixin.checkbox();
+}
+
+.button {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+  @include mixin.button();
+}
+
+.value {
+  flex: none;
+  min-width: 34px;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.range-input {
+  flex: 1;
+  min-width: 0;
+  height: 14px;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  &::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -4px;
+    border-radius: 50%;
+    border: 1px solid;
+    cursor: pointer;
+  }
+  &::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+  }
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid;
+    cursor: pointer;
+  }
+}
+
+.swatch {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 1px solid;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.folder {
+  margin-top: 2px;
+}
+
+.folder-header {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  cursor: pointer;
+  user-select: none;
+  &:after {
+    content: '';
+    order: -1;
+    flex: none;
+    width: 0;
+    height: 0;
+    margin-right: 6px;
+    border-top: 4px solid;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    transform: rotate(0deg);
+    transition: transform 0.15s;
+  }
+}
+
+.folder-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-body {
+  margin-left: 12px;
+  padding-left: 8px;
+  border-left: 1px solid;
+}
+
+.folder.closed {
+  .folder-header:after {
+    transform: rotate(-90deg);
+  }
+  .folder-body {
+    display: none;
+  }
+}
+
+.color-popup {
+  position: fixed;
+  z-index: 1000;
+  border: 1px solid;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16), 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@each $theme in ('light', 'dark') {
+  .theme-#{$theme} {
+    @include mixin.theme-vars(
+      (
+        border-color: color-border,
+        color: color-text,
+        background-color: color-bg-container,
+      ),
+      $theme
+    );
+    .label {
+      @include mixin.theme-var(color, color-text-secondary, $theme);
+    }
+    .header {
+      @include mixin.theme-var(border-bottom-color, color-border, $theme);
+    }
+    .title,
+    .folder-title {
+      @include mixin.theme-var(color, color-text, $theme);
+    }
+    .folder-header:hover {
+      @include mixin.theme-var(background-color, color-fill-tertiary, $theme);
+    }
+    .folder-header:after {
+      @include mixin.theme-var(border-top-color, color-text-tertiary, $theme);
+    }
+    .folder-body {
+      @include mixin.theme-var(
+        border-left-color,
+        color-border-secondary,
+        $theme
+      );
+    }
+    .text-input,
+    .number-input {
+      @include mixin.theme-vars(
+        (
+          border-color: color-border,
+          background-color: color-fill-quaternary,
+          color: color-text,
+        ),
+        $theme
+      );
+    }
+    .select {
+      @include mixin.select-theme($theme);
+    }
+    .checkbox {
+      @include mixin.checkbox-theme($theme);
+    }
+    .button {
+      @include mixin.button-theme($theme);
+    }
+    .range-input {
+      &::-webkit-slider-runnable-track {
+        @include mixin.theme-var(background-color, color-fill, $theme);
+      }
+      &::-moz-range-track {
+        @include mixin.theme-var(background-color, color-fill, $theme);
+      }
+      &::-webkit-slider-thumb {
+        @include mixin.theme-vars(
+          (
+            background-color: color-bg-container,
+            border-color: color-border,
+          ),
+          $theme
+        );
+      }
+      &::-moz-range-thumb {
+        @include mixin.theme-vars(
+          (
+            background-color: color-bg-container,
+            border-color: color-border,
+          ),
+          $theme
+        );
+      }
+    }
+    .swatch {
+      @include mixin.theme-var(border-color, color-border, $theme);
+    }
+  }
+}

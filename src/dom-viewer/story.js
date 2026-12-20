@@ -1,4 +1,3 @@
-import 'luna-dom-viewer.css'
 import h from 'licia/h'
 import DomViewer from 'luna-dom-viewer.js'
 import LunaDomViewer from './react'

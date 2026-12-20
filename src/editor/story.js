@@ -1,4 +1,3 @@
-import 'luna-editor.css'
 import Editor from 'luna-editor.js'
 import h from 'licia/h'
 import $ from 'licia/$'

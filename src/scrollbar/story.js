@@ -1,4 +1,3 @@
-import 'luna-scrollbar.css'
 import Scrollbar from 'luna-scrollbar.js'
 import LunaScrollbar from './react'
 import $ from 'licia/$'

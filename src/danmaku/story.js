@@ -1,4 +1,3 @@
-import 'luna-danmaku.css'
 import story from '../share/story'
 import Danmaku from 'luna-danmaku.js'
 import readme from './README.md'

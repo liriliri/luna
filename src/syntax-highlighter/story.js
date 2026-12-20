@@ -1,4 +1,3 @@
-import 'luna-syntax-highlighter.css'
 import SyntaxHighlighter from 'luna-syntax-highlighter.js'
 import readme from './README.md'
 import changelog from './CHANGELOG.md'

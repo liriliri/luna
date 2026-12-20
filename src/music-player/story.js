@@ -1,4 +1,3 @@
-import 'luna-music-player.css'
 import story from '../share/story'
 import $ from 'licia/$'
 import MusicPlayer from 'luna-music-player.js'

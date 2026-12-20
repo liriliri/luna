@@ -1,4 +1,3 @@
-import 'luna-lrc-player.css'
 import LrcPlayer from 'luna-lrc-player.js'
 import readme from './README.md'
 import story from '../share/story'

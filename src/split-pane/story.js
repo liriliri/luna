@@ -1,4 +1,3 @@
-import 'luna-split-pane.css'
 import SplitPane from 'luna-split-pane.js'
 import story from '../share/story'
 import readme from './README.md'

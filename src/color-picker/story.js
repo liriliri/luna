@@ -1,4 +1,3 @@
-import 'luna-color-picker.css'
 import ColorPicker from 'luna-color-picker.js'
 import story from '../share/story'
 import readme from './README.md'

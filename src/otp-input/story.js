@@ -1,4 +1,3 @@
-import 'luna-otp-input.css'
 import $ from 'licia/$'
 import OtpInput from 'luna-otp-input.js'
 import story from '../share/story'

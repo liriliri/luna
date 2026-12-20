@@ -1,4 +1,3 @@
-import 'luna-modal.css'
 import Modal from 'luna-modal.js'
 import LunaModal from './react'
 import readme from './README.md'

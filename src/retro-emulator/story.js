@@ -1,4 +1,3 @@
-import 'luna-retro-emulator.css'
 import story from '../share/story'
 import RetroEmulator from 'luna-retro-emulator.js'
 import $ from 'licia/$'

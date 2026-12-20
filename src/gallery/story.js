@@ -1,4 +1,3 @@
-import 'luna-gallery.css'
 import Gallery from 'luna-gallery.js'
 import $ from 'licia/$'
 import readme from './README.md'

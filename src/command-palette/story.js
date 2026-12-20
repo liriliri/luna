@@ -1,4 +1,3 @@
-import 'luna-command-palette.css'
 import CommandPalette from 'luna-command-palette'
 import LunaCommandPalette from './react'
 import story from '../share/story'

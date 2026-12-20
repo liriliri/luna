@@ -1,4 +1,3 @@
-import 'luna-shader-toy-player.css'
 import ShaderToyPlayer from 'luna-shader-toy-player.js'
 import readme from './README.md'
 import story from '../share/story'

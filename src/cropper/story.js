@@ -1,4 +1,3 @@
-import 'luna-cropper.css'
 import Cropper from 'luna-cropper.js'
 import LunaCropper from './react'
 import readme from './README.md'

@@ -289,6 +289,14 @@
     "style": true,
     "test": true
   },
+  "param-panel": {
+    "react": true,
+    "test": true,
+    "dependencies": ["color-picker"],
+    "version": "0.1.0",
+    "style": true,
+    "icon": false
+  },
   "path-bar": {
     "icon": true,
     "react": true,

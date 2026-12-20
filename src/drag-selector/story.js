@@ -1,4 +1,3 @@
-import 'luna-drag-selector.css'
 import LunaDragSelector from 'luna-drag-selector.js'
 import story from '../share/story'
 import readme from './README.md'

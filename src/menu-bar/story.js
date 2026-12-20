@@ -1,4 +1,3 @@
-import 'luna-menu-bar.css'
 import MenuBar from 'luna-menu-bar.js'
 import story from '../share/story'
 import readme from './README.md'

@@ -1,4 +1,3 @@
-import 'luna-text-viewer.css'
 import TextViewer from 'luna-text-viewer.js'
 import readme from './README.md'
 import story from '../share/story'

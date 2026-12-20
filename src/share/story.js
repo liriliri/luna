@@ -17,6 +17,7 @@ import ReactDOM from 'react-dom'
 import * as registerKnobs from '@storybook/addon-knobs/dist/registerKnobs'
 import { optionsKnob } from '@storybook/addon-knobs'
 import { createApp, defineComponent } from 'vue'
+import { loadStyles } from './styles'
 
 export default function story(
   name,
@@ -32,6 +33,8 @@ export default function story(
     VueComponent = false,
   } = {}
 ) {
+  loadStyles(name)
+
   if (changelog) {
     readme += `\n## Changelog\n${changelog.replace(/## /g, '### ')}`
   }

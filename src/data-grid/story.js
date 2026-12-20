@@ -1,4 +1,3 @@
-import 'luna-data-grid.css'
 import DataGrid from 'luna-data-grid'
 import story from '../share/story'
 import readme from './README.md'

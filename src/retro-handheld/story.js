@@ -1,4 +1,3 @@
-import 'luna-retro-handheld.css'
 import $ from 'licia/$'
 import story from '../share/story'
 import RetroHandheld from 'luna-retro-handheld.js'

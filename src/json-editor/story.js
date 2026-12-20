@@ -1,4 +1,3 @@
-import 'luna-json-editor.css'
 import JsonEditor from 'luna-json-editor.js'
 import { text, boolean } from '@storybook/addon-knobs'
 import readme from './README.md'

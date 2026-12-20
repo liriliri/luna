@@ -1,0 +1,12 @@
+{
+  "name": "luna-param-panel",
+  "version": "0.1.0",
+  "description": "Parameter panel for tweaking object properties",
+  "luna": {
+    "react": true,
+    "test": true,
+    "dependencies": [
+      "color-picker"
+    ]
+  }
+}

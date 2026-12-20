@@ -1,4 +1,3 @@
-import 'luna-virtual-list.css'
 import VirtualList from 'luna-virtual-list'
 import story from '../share/story'
 import h from 'licia/h'

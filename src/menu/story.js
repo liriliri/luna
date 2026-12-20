@@ -1,4 +1,3 @@
-import 'luna-menu.css'
 import Menu from 'luna-menu.js'
 import cloneDeep from 'licia/cloneDeep'
 import readme from './README.md'

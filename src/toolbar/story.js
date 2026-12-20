@@ -1,4 +1,3 @@
-import 'luna-toolbar.css'
 import Toolbar from 'luna-toolbar.js'
 import readme from './README.md'
 import story from '../share/story'

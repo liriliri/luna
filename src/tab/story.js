@@ -1,4 +1,3 @@
-import 'luna-tab.css'
 import Tab from 'luna-tab.js'
 import readme from './README.md'
 import story from '../share/story'

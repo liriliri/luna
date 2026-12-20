@@ -1,4 +1,3 @@
-import 'luna-video-player.css'
 import story from '../share/story'
 import VideoPlayer from 'luna-video-player.js'
 import $ from 'licia/$'

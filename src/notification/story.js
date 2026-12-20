@@ -1,4 +1,3 @@
-import 'luna-notification.css'
 import Notification from 'luna-notification.js'
 import readme from './README.md'
 import { select, text, number, button, boolean } from '@storybook/addon-knobs'

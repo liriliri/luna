@@ -1,4 +1,3 @@
-import 'luna-window.css'
 import Window from 'luna-window.js'
 import story from '../share/story'
 import escape from 'licia/escape'

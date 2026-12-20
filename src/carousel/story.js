@@ -1,4 +1,3 @@
-import 'luna-carousel.css'
 import Carousel from 'luna-carousel.js'
 import $ from 'licia/$'
 import story from '../share/story'

@@ -1,4 +1,3 @@
-import 'luna-performance-monitor.css'
 import PerformanceMonitor from 'luna-performance-monitor.js'
 import story from '../share/story'
 import readme from './README.md'

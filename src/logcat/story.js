@@ -1,4 +1,3 @@
-import 'luna-logcat.css'
 import Logcat from 'luna-logcat.js'
 import readme from './README.md'
 import story from '../share/story'

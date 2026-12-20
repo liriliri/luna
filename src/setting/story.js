@@ -1,4 +1,3 @@
-import 'luna-setting.css'
 import Setting from 'luna-setting.js'
 import story from '../share/story'
 import readme from './README.md'

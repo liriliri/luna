@@ -1,4 +1,3 @@
-import 'luna-file-list.css'
 import FileList from 'luna-file-list.js'
 import $ from 'licia/$'
 import readme from './README.md'

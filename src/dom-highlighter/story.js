@@ -1,4 +1,3 @@
-import 'luna-dom-highlighter.css'
 import DomHighlighter from 'luna-dom-highlighter.js'
 import story from '../share/story'
 import readme from './README.md'

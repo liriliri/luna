@@ -1,4 +1,3 @@
-import 'luna-markdown-viewer.css'
 import MarkdownViewer from 'luna-markdown-viewer.js'
 import story from '../share/story'
 import readme from './README.md'

@@ -1,4 +1,3 @@
-import 'luna-image-list.css'
 import ImageList from 'luna-image-list.js'
 import { number, boolean, button } from '@storybook/addon-knobs'
 import story from '../share/story'

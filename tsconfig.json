@@ -69,7 +69,9 @@
       "luna-split-pane": ["src/split-pane/index"],
       "luna-file-bar": ["src/file-bar/index"],
       "luna-path-bar": ["src/path-bar/index"],
-      "luna-audio-player": ["src/audio-player/index"]
+      "luna-audio-player": ["src/audio-player/index"],
+      "luna-param-panel": ["src/param-panel/index"]
     }
-  }
+  },
+  "exclude": ["node_modules", "references"]
 }

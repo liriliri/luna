@@ -1,4 +1,3 @@
-import 'luna-object-viewer.css'
 import ObjectViewer, { Static } from 'luna-object-viewer.js'
 import stringifyAll from 'licia/stringifyAll'
 import readme from './README.md'

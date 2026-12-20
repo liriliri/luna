@@ -1,4 +1,3 @@
-import 'luna-console.css'
 import h from 'licia/h'
 import $ from 'licia/$'
 import toEl from 'licia/toEl'

@@ -1,4 +1,3 @@
-import 'luna-box-model.css'
 import $ from 'licia/$'
 import h from 'licia/h'
 import story from '../share/story'

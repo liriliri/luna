@@ -1,4 +1,3 @@
-import 'luna-tag-input.css'
 import TagInput from 'luna-tag-input.js'
 import story from '../share/story'
 import readme from './README.md'

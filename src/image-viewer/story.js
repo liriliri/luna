@@ -1,4 +1,3 @@
-import 'luna-image-viewer.css'
 import ImageViewer from 'luna-image-viewer.js'
 import readme from './README.md'
 import changelog from './CHANGELOG.md'

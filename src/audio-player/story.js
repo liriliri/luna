@@ -1,4 +1,3 @@
-import 'luna-audio-player.css'
 import story from '../share/story'
 import readme from './README.md'
 import AudioPlayer from 'luna-audio-player.js'

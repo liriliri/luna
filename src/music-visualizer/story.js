@@ -1,7 +1,6 @@
-import 'luna-music-visualizer.css'
-import 'luna-music-player.css'
 import MusicVisualizer from 'luna-music-visualizer.js'
 import MusicPlayer from 'luna-music-player.js'
+import 'luna-music-player.css'
 import $ from 'licia/$'
 import h from 'licia/h'
 import story from '../share/story'

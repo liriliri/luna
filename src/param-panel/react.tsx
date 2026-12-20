@@ -400,11 +400,12 @@ function useControlValue(props: IControlProps): [any, (value: any) => void] {
   const currentValue = bound ? object[property] : value
 
   const setValue = (newValue: any) => {
-    const oldValue = currentValue
+    const oldValue = bound ? object[property] : currentValue
 
     if (bound) {
       object[property] = newValue
       valueRef.current = newValue
+      forceUpdate()
     }
     if (oldValue === newValue) {
       return

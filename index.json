@@ -63,14 +63,6 @@
     "test": true,
     "dependencies": []
   },
-  "danmaku": {
-    "test": false,
-    "version": "0.1.0",
-    "style": true,
-    "icon": false,
-    "react": false,
-    "dependencies": []
-  },
   "data-grid": {
     "react": true,
     "icon": true,
@@ -184,14 +176,6 @@
     "style": true,
     "icon": false,
     "test": true
-  },
-  "lrc-player": {
-    "test": false,
-    "version": "0.1.0",
-    "style": true,
-    "icon": false,
-    "react": false,
-    "dependencies": []
   },
   "markdown-editor": {
     "dependencies": ["markdown-viewer"],

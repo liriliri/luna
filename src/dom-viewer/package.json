@@ -1,6 +1,6 @@
 {
   "name": "luna-dom-viewer",
-  "version": "1.8.4",
+  "version": "1.9.0",
   "description": "Dom tree navigator",
   "luna": {
     "icon": true,

@@ -32,6 +32,7 @@ import LunaDomViewer from 'luna-dom-viewer'
 const container = document.getElementById('container')
 const domViewer = new LunaDomViewer(container)
 domViewer.expand()
+domViewer.setOption('node', document.body)
 ```
 
 ## Configuration
@@ -40,11 +41,11 @@ domViewer.expand()
 * ignore(AnyFn): Predicate function which removes the matching child nodes.
 * ignoreAttr(AnyFn): Predicate function which removes the matching node attributes.
 * lowerCaseTagName(boolean): Whether to convert tag name to lower case.
-* node(ChildNode): Html element to navigate.
+* node(Node): Html element to navigate.
 * observe(boolean): Observe dom mutation.
 
 ## Api
 
-### select(node?: ChildNode): void
+### select(node?: Node): void
 
 Select given node.

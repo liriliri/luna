@@ -37,9 +37,20 @@ const LunaDomViewer: FC<IDomViewerProps> = (props) => {
     props.onDeselect
   )
 
-  each(['theme'], (key: keyof IDomViewerProps) => {
-    useOption<DomViewer, IDomViewerProps>(domViewer, key, props[key])
-  })
+  each(
+    [
+      'theme',
+      'node',
+      'ignore',
+      'ignoreAttr',
+      'observe',
+      'lowerCaseTagName',
+      'hotkey',
+    ],
+    (key: keyof IDomViewerProps) => {
+      useOption<DomViewer, IDomViewerProps>(domViewer, key, props[key])
+    }
+  )
 
   return <div ref={domViewerRef} />
 }

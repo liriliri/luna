@@ -1,3 +1,10 @@
+## 1.9.0 (29 Dec 2026)
+
+* feat: support runtime option update
+* feat: react support option update
+* fix: release hotkey and event listener on destroy
+* refactor: use setup to initialize options
+
 ## 1.8.4 (1 Jan 2026)
 
 * fix: end tag expandability [#28](https://github.com/liriliri/luna/pull/28)

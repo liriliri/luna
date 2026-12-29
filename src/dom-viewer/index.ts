@@ -5,6 +5,7 @@ import h from 'licia/h'
 import map from 'licia/map'
 import filter from 'licia/filter'
 import isShadowRoot from 'licia/isShadowRoot'
+import isEl from 'licia/isEl'
 import stripIndent from 'licia/stripIndent'
 import toArr from 'licia/toArr'
 import MutationObserver from 'licia/MutationObserver'
@@ -55,6 +56,7 @@ export interface IOptions extends IComponentOptions {
  * const container = document.getElementById('container')
  * const domViewer = new LunaDomViewer(container)
  * domViewer.expand()
+ * domViewer.setOption('node', document.body)
  */
 export default class DomViewer extends Component<IOptions> {
   isExpanded = false
@@ -62,32 +64,39 @@ export default class DomViewer extends Component<IOptions> {
   childNodeDomViewers: DomViewer[] = []
   endTagDomViewer?: DomViewer
   private $tag: $.$
-  private $children: $.$
+  private $children?: $.$
   private observer: MutationObserver
   private isShadowRoot: boolean
   constructor(container: HTMLElement, options: IOptions = {}) {
     super(container, { compName: 'dom-viewer' }, options)
 
-    this.initOptions(options, {
-      node: document.documentElement,
-      parent: null,
-      isEndTag: false,
-      observe: true,
-      rootContainer: container,
-      rootDomViewer: this,
-      ignore: () => false,
-      ignoreAttr: () => false,
-      lowerCaseTagName: true,
-      hotkey: true,
-    })
+    this.setup(
+      {
+        defaults: {
+          node: document.documentElement,
+          parent: null,
+          isEndTag: false,
+          observe: true,
+          rootContainer: container,
+          rootDomViewer: this,
+          ignore: () => false,
+          ignoreAttr: () => false,
+          lowerCaseTagName: true,
+          hotkey: true,
+        },
+        option: {
+          node: this.onNodeChange,
+          ignore: this.onRenderChange,
+          ignoreAttr: this.onRenderChange,
+          lowerCaseTagName: this.onRenderChange,
+          observe: this.onObserveChange,
+          hotkey: this.onHotkeyChange,
+        },
+      },
+      options
+    )
 
-    this.isShadowRoot = isShadowRoot(this.options.node)
-
-    this.initTpl()
-    this.bindEvent()
-    if (!this.options.isEndTag && this.options.observe) {
-      this.initObserver()
-    }
+    this.init()
   }
   /** Select given node. */
   select(node?: Node) {
@@ -107,7 +116,7 @@ export default class DomViewer extends Component<IOptions> {
       return
     }
 
-    if (node.nodeType !== Node.ELEMENT_NODE) {
+    if (!isEl(node)) {
       return
     }
 
@@ -186,10 +195,9 @@ export default class DomViewer extends Component<IOptions> {
     if (this.$tag.hasClass(c('selected'))) {
       this.options.rootDomViewer.emit('deselect')
     }
+    this.unbindEvent()
     this.detach()
-    if (this.observer) {
-      this.observer.disconnect()
-    }
+    this.disconnectObserver()
     this.destroySubComponents()
 
     if (this.options.rootDomViewer === this) {
@@ -201,6 +209,64 @@ export default class DomViewer extends Component<IOptions> {
 
     this.emit('destroy')
     this.removeAllListeners()
+  }
+  private onNodeChange = () => {
+    const node = this.options.node || document.documentElement
+    this.options.node = node
+
+    const wasExpanded = this.isExpanded
+
+    this.disconnectObserver()
+    this.destroyChildren()
+    this.unbindEvent()
+    this.detach()
+
+    this.$children = undefined
+    this.isExpanded = false
+
+    this.init()
+
+    if (wasExpanded) {
+      this.expand()
+    }
+  }
+  private onRenderChange = () => {
+    this.render()
+  }
+  private onObserveChange = (observe: boolean) => {
+    if (this.options.isEndTag) {
+      return
+    }
+
+    if (observe) {
+      this.initObserver()
+    } else {
+      this.disconnectObserver()
+    }
+  }
+  private onHotkeyChange = (enable: boolean) => {
+    if (enable) {
+      this.bindHotkey()
+    } else {
+      this.unbindHotkey()
+    }
+  }
+  private render() {
+    const { node, isEndTag } = this.options
+
+    if (!isEndTag && (isEl(node) || this.isShadowRoot)) {
+      if (this.isExpanded) {
+        this.renderExpandTag()
+      } else {
+        this.renderCollapseTag()
+      }
+    } else {
+      this.renderTagHtml()
+    }
+
+    if (this.$children) {
+      this.renderChildNodes()
+    }
   }
   private renderExpandTag() {
     const { $tag, c } = this
@@ -216,25 +282,29 @@ export default class DomViewer extends Component<IOptions> {
       )
     }
     $tag.addClass(c('expanded'))
-    this.$children.rmClass(c('hidden'))
+    this.$children?.rmClass(c('hidden'))
   }
   private renderCollapseTag() {
     const { $tag, c } = this
     const { node } = this.options
 
-    this.$children.addClass(c('hidden'))
+    const isExpandable = this.isExpandable()
+
+    this.$children?.addClass(c('hidden'))
     if (!this.isShadowRoot) {
-      this.$tag.html(
+      $tag.html(
         this.renderHtmlTag({
           ...getHtmlTagData(node as HTMLElement),
-          hasTail: true,
-          hasToggleButton: true,
+          hasTail: isExpandable,
+          hasToggleButton: isExpandable,
         })
       )
     }
     $tag.rmClass(c('expanded'))
   }
   private initObserver() {
+    this.disconnectObserver()
+
     this.observer = new MutationObserver((mutations) => {
       each(mutations, (mutation) => {
         this.handleMutation(mutation)
@@ -245,6 +315,11 @@ export default class DomViewer extends Component<IOptions> {
       childList: true,
       characterData: true,
     })
+  }
+  private disconnectObserver() {
+    if (this.observer) {
+      this.observer.disconnect()
+    }
   }
   private handleMutation(mutation: MutationRecord) {
     const { $tag, c } = this
@@ -264,7 +339,7 @@ export default class DomViewer extends Component<IOptions> {
       if (this.isExpandable()) {
         this.isExpanded ? this.renderExpandTag() : this.renderCollapseTag()
       } else {
-        this.$children.addClass(c('hidden'))
+        this.$children?.addClass(c('hidden'))
         this.isExpanded = false
         if (this.isShadowRoot) {
           $tag.html(this.renderShadowRoot(false))
@@ -289,26 +364,55 @@ export default class DomViewer extends Component<IOptions> {
     const { c, $tag } = this
     const { node } = this.options
 
-    if (node.nodeType === Node.ELEMENT_NODE || this.isShadowRoot) {
-      $tag.on('click', c('.toggle'), (e: any) => {
-        e.stopPropagation()
-        this.toggle()
-      })
+    if (isEl(node) || this.isShadowRoot) {
+      $tag.on('click', c('.toggle'), this.onToggleClick)
     }
 
     if (hasTouchSupport) {
-      $tag.on('click', () => this.select())
+      $tag.on('click', this.onSelect)
     } else {
-      $tag.on('mousedown', () => this.select())
+      $tag.on('mousedown', this.onSelect)
     }
 
-    if (this.options.hotkey) {
-      const options = { element: $tag.get(0) as HTMLElement }
-      hotkey.on('right', options, this.onKeyRight)
-      hotkey.on('left', options, this.onKeyLeft)
-      hotkey.on('down', options, this.onKeyDown)
-      hotkey.on('up', options, this.onKeyUp)
+    this.bindHotkey()
+  }
+  private unbindEvent() {
+    const { c, $tag } = this
+
+    $tag.off('click', c('.toggle'), this.onToggleClick)
+
+    if (hasTouchSupport) {
+      $tag.off('click', this.onSelect)
+    } else {
+      $tag.off('mousedown', this.onSelect)
     }
+
+    this.unbindHotkey()
+  }
+  private bindHotkey() {
+    if (!this.options.hotkey) {
+      return
+    }
+
+    const options = { element: this.$tag.get(0) as HTMLElement }
+    hotkey.on('right', options, this.onKeyRight)
+    hotkey.on('left', options, this.onKeyLeft)
+    hotkey.on('down', options, this.onKeyDown)
+    hotkey.on('up', options, this.onKeyUp)
+  }
+  private unbindHotkey() {
+    const options = { element: this.$tag.get(0) as HTMLElement }
+    hotkey.off('right', options, this.onKeyRight)
+    hotkey.off('left', options, this.onKeyLeft)
+    hotkey.off('down', options, this.onKeyDown)
+    hotkey.off('up', options, this.onKeyUp)
+  }
+  private onToggleClick = (e: any) => {
+    e.stopPropagation()
+    this.toggle()
+  }
+  private onSelect = () => {
+    this.select()
   }
   private onKeyRight = () => {
     if (this.isExpanded) {
@@ -395,7 +499,7 @@ export default class DomViewer extends Component<IOptions> {
       return false
     }
 
-    if (node.nodeType !== Node.ELEMENT_NODE && !this.isShadowRoot) {
+    if (!isEl(node) && !this.isShadowRoot) {
       return false
     }
 
@@ -415,7 +519,7 @@ export default class DomViewer extends Component<IOptions> {
           return false
         }
       }
-      return child !== rootContainer && !ignore(child)
+      return child !== rootContainer && (!ignore || !ignore(child))
     })
     if (node.shadowRoot) {
       childNodes.unshift(node.shadowRoot)
@@ -424,13 +528,39 @@ export default class DomViewer extends Component<IOptions> {
     }
     return childNodes
   }
+  private init() {
+    this.isShadowRoot = isShadowRoot(this.options.node)
+
+    this.initTpl()
+    this.bindEvent()
+    if (!this.options.isEndTag && this.options.observe) {
+      this.initObserver()
+    }
+  }
   private initTpl() {
     const { container, c } = this
-    const { node, isEndTag, lowerCaseTagName } = this.options
+    const { node } = this.options
 
     const $tag = $(h('li'))
     $tag.addClass(c('tree-item'))
     this.$tag = $tag
+
+    if (!this.renderTagHtml()) {
+      return
+    }
+
+    container.appendChild($tag.get(0))
+
+    if (isEl(node) || this.isShadowRoot) {
+      const $children = $(h('ul'))
+      $children.addClass([c('children'), c('hidden')])
+      container.appendChild($children.get(0))
+      this.$children = $children
+    }
+  }
+  private renderTagHtml() {
+    const { c, $tag } = this
+    const { node, isEndTag, lowerCaseTagName } = this.options
 
     if (isEndTag) {
       let tagName = (node as HTMLElement).tagName
@@ -442,7 +572,7 @@ export default class DomViewer extends Component<IOptions> {
           `<span class="html-tag" style="margin-left: -15px;">&lt;<span class="tag-name">/${tagName}</span>&gt;</span><span class="selection"></span>`
         )
       )
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
+    } else if (isEl(node)) {
       const isExpandable = this.isExpandable()
       const data = {
         ...getHtmlTagData(node as HTMLElement),
@@ -457,23 +587,23 @@ export default class DomViewer extends Component<IOptions> {
       $tag.html(this.renderTextNode(node))
     } else if (node.nodeType === Node.COMMENT_NODE) {
       const value = node.nodeValue as string
-      if (value.trim() === '') return
+      if (value.trim() === '') {
+        return false
+      }
 
       $tag.html(this.renderHtmlComment(value))
     } else {
+      return false
+    }
+
+    return true
+  }
+  private renderChildNodes() {
+    const $container = this.$children
+    if (!$container) {
       return
     }
 
-    container.appendChild($tag.get(0))
-
-    if (node.nodeType === node.ELEMENT_NODE || this.isShadowRoot) {
-      const $children = $(h('ul'))
-      $children.addClass([c('children'), c('hidden')])
-      container.appendChild($children.get(0))
-      this.$children = $children
-    }
-  }
-  private renderChildNodes() {
     const node = this.options.node as HTMLElement
 
     const {
@@ -484,8 +614,7 @@ export default class DomViewer extends Component<IOptions> {
       observe,
       lowerCaseTagName,
     } = this.options
-    const $container = this.$children
-    const container = $container.get(0)
+    const container = $container.get(0) as HTMLElement
     const oldChildNodes = this.childNodes
     const oldChildNodeDomViewers = this.childNodeDomViewers
 
@@ -506,8 +635,14 @@ export default class DomViewer extends Component<IOptions> {
       let domViewer: DomViewer
       if (pos > -1) {
         domViewer = oldChildNodeDomViewers[pos]
+        domViewer.setOption({
+          ignore,
+          ignoreAttr,
+          lowerCaseTagName,
+          observe,
+        })
       } else {
-        domViewer = new DomViewer(container as HTMLElement, {
+        domViewer = new DomViewer(container, {
           node,
           observe,
           parent: this,
@@ -532,8 +667,9 @@ export default class DomViewer extends Component<IOptions> {
     if (node && !this.isShadowRoot) {
       if (this.endTagDomViewer) {
         this.endTagDomViewer.attach()
+        this.endTagDomViewer.setOption({ lowerCaseTagName })
       } else {
-        this.endTagDomViewer = new DomViewer(container as HTMLElement, {
+        this.endTagDomViewer = new DomViewer(container, {
           node,
           parent: this,
           isEndTag: true,
@@ -546,11 +682,31 @@ export default class DomViewer extends Component<IOptions> {
       }
     }
   }
+  private destroyChildren() {
+    each(this.childNodeDomViewers, (domViewer) => {
+      this.destroyChild(domViewer)
+    })
+    this.childNodes = []
+    this.childNodeDomViewers = []
+
+    const { endTagDomViewer } = this
+    if (endTagDomViewer) {
+      this.destroyChild(endTagDomViewer)
+      this.endTagDomViewer = undefined
+    }
+  }
+  private destroyChild(domViewer: DomViewer) {
+    domViewer.detach()
+    this.removeSubComponent(domViewer)
+    domViewer.destroy()
+  }
   private renderHtmlTag(data: IHtmlTagData) {
-    const { lowerCaseTagName } = this.options
+    const { lowerCaseTagName, ignoreAttr } = this.options
 
     data.attributes = filter(data.attributes, (attribute) => {
-      return !this.options.ignoreAttr(data.el, attribute.name, attribute.value)
+      return (
+        !ignoreAttr || !ignoreAttr(data.el, attribute.name, attribute.value)
+      )
     })
     const attributes = map(data.attributes, (attribute) => {
       const { name, value, isLink } = attribute

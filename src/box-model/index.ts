@@ -21,27 +21,32 @@ export interface IOptions extends IComponentOptions {
  */
 export default class BoxModel extends Component<IOptions> {
   constructor(container: HTMLElement, options: IOptions = {}) {
-    super(container, { compName: 'box-model' })
+    super(container, { compName: 'box-model' }, options)
 
-    this.initOptions(options)
+    this.setup(
+      {
+        defaults: {
+          element: undefined,
+        },
+        option: {
+          element: this.render,
+        },
+      },
+      options
+    )
 
     if (this.options.element) {
       this.render()
     }
-
-    this.bindEvent()
   }
-  private bindEvent() {
-    this.on('changeOption', (name) => {
-      switch (name) {
-        case 'element':
-          this.render()
-          break
-      }
-    })
-  }
-  private render() {
+  private render = () => {
     const { c, $container } = this
+    const element = this.options.element
+
+    if (!element) {
+      return
+    }
+
     const boxModel = this.getBoxModelData()
 
     // prettier-ignore

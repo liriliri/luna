@@ -8,7 +8,7 @@
     "dependencies": []
   },
   "box-model": {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "style": true,
     "icon": false,
     "test": true,

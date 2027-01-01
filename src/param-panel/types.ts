@@ -73,6 +73,16 @@ export interface IBindingHostComponent extends IBindingHost {
 }
 
 /**
+ * A custom html block of the param panel.
+ */
+export interface IHtmlItem {
+  /** The root element of the html block. */
+  readonly container: HTMLElement
+  /** Remove the html block. */
+  destroy(): void
+}
+
+/**
  * A folder of the param panel.
  */
 export interface IFolder {
@@ -86,6 +96,8 @@ export interface IFolder {
   addColor(object: any, property: string, options?: IBindingOptions): IBinding
   /** Add a sub folder. */
   addFolder(title: string): IFolder
+  /** Add a custom html block. */
+  addHtml(html: string | HTMLElement): IHtmlItem
   /** Remove a control from the folder. */
   remove(binding: IBinding): void
   /** Expand the folder. */

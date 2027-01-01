@@ -154,6 +154,36 @@ test('param-panel', (container) => {
     folder.remove(binding)
   })
 
+  it('add and remove custom html', function () {
+    const htmlItem = panel.addHtml('<span class="custom-text">Hello</span>')
+    expect(htmlItem.container.className).to.contain('luna-param-panel-html')
+    expect(
+      htmlItem.container.querySelector('.custom-text').textContent
+    ).to.equal('Hello')
+
+    const el = document.createElement('div')
+    el.textContent = 'Element'
+    const elItem = panel.addHtml(el)
+    expect(el.parentElement).to.equal(elItem.container)
+
+    const folder = panel.addFolder('Custom')
+    const folderItem = folder.addHtml('<div>In folder</div>')
+    expect(folder.container.contains(folderItem.container)).to.equal(true)
+
+    panel.setOption('theme', 'dark')
+    expect(htmlItem.container.className).to.contain(
+      'luna-param-panel-theme-dark'
+    )
+    panel.setOption('theme', 'light')
+
+    htmlItem.destroy()
+    elItem.destroy()
+    folderItem.destroy()
+    expect(htmlItem.container.parentElement).to.equal(null)
+    expect(elItem.container.parentElement).to.equal(null)
+    expect(folderItem.container.parentElement).to.equal(null)
+  })
+
   it('remove binding', function () {
     const extra = panel.add(params, 'extra')
     const count = container.querySelectorAll('.luna-param-panel-item').length

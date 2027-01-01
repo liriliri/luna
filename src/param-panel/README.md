@@ -63,6 +63,10 @@ Add a color control bound to an object property.
 
 Add a folder, folders can be nested.
 
+### addHtml(html: string | HTMLElement): IHtmlItem
+
+Add a custom html block.
+
 ### addListening(binding: IBinding): void
 
 Register a binding which watches its object.
@@ -127,6 +131,7 @@ Stop watching the bound objects.
 * add(function): Add a control bound to an object property.
 * addColor(function): Add a color control bound to an object property.
 * addFolder(function): Add a sub folder.
+* addHtml(function): Add a custom html block.
 * close(function): Collapse the folder.
 * destroy(function): Destroy the folder and all its controls.
 * getOption(function): Get an option of the folder.
@@ -135,3 +140,8 @@ Stop watching the bound objects.
 * remove(function): Remove a control from the folder.
 * setOption(function): Set an option of the folder.
 * toggle(function): Toggle the folder.
+
+### IHtmlItem
+
+* container(HTMLElement): The root element of the html block.
+* destroy(function): Remove the html block.

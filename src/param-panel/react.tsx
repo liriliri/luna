@@ -368,6 +368,13 @@ export const LunaParamPanelColor: FC<IControlProps> = (props) => {
   )
 }
 
+/**
+ * A custom html block of the param panel.
+ */
+export const LunaParamPanelHtml: FC<PropsWithChildren<unknown>> = (props) => (
+  <div className={c('html')}>{props.children}</div>
+)
+
 function useControlValue(props: IControlProps): [any, (value: any) => void] {
   const { object, property, value, onChange } = props
   const bound = !isUndef(object) && !isUndef(property)

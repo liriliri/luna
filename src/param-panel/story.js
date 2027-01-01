@@ -5,6 +5,7 @@ import LunaParamPanel, {
   LunaParamPanelCheckbox,
   LunaParamPanelColor,
   LunaParamPanelFolder,
+  LunaParamPanelHtml,
   LunaParamPanelNumber,
   LunaParamPanelSelect,
   LunaParamPanelText,
@@ -57,6 +58,9 @@ function addControls(panel) {
   })
   panel.addColor(params, 'color')
   panel.add(params, 'reset')
+  panel.addHtml(
+    '<div style="font-size:12px;opacity:0.7;">Custom HTML content</div>'
+  )
 
   const folder = panel.addFolder('Advanced')
   folder.add(params, 'gravity', { min: 0, max: 20, step: 0.1 })
@@ -112,6 +116,11 @@ const def = story(
             }}
           />
           <LunaParamPanelColor object={params} property="color" />
+          <LunaParamPanelHtml>
+            <div style={{ fontSize: 12, opacity: 0.7 }}>
+              Custom HTML content
+            </div>
+          </LunaParamPanelHtml>
           <LunaParamPanelFolder title="Advanced">
             <LunaParamPanelNumber
               object={params}

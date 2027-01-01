@@ -7,12 +7,14 @@ import {
   appendColorBinding,
   removeBinding,
 } from './Binding'
+import { appendHtml } from './Html'
 import {
   IBinding,
   IBindingHost,
   IBindingHostComponent,
   IBindingOptions,
   IFolder,
+  IHtmlItem,
 } from './types'
 import { collectBindings, getComponentTheme } from './util'
 
@@ -97,6 +99,9 @@ export default class ParamFolder
   }
   addFolder(title: string): IFolder {
     return appendFolder(this, this.folders, this.$body, title)
+  }
+  addHtml(html: string | HTMLElement): IHtmlItem {
+    return appendHtml(this, this.$body, html)
   }
   remove(binding: IBinding) {
     removeBinding(this, this.bindings, binding)

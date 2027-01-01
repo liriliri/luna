@@ -12,10 +12,23 @@ import {
   removeBinding,
 } from './Binding'
 import ParamFolder, { appendFolder } from './Folder'
-import { IBinding, IBindingHost, IBindingOptions, IFolder } from './types'
+import { appendHtml } from './Html'
+import {
+  IBinding,
+  IBindingHost,
+  IBindingOptions,
+  IFolder,
+  IHtmlItem,
+} from './types'
 import { collectBindings, getComponentTheme } from './util'
 
-export { IBinding, IBindingHost, IBindingOptions, IFolder } from './types'
+export {
+  IBinding,
+  IBindingHost,
+  IBindingOptions,
+  IFolder,
+  IHtmlItem,
+} from './types'
 
 /** IOptions */
 export interface IOptions extends IComponentOptions {
@@ -126,6 +139,10 @@ export default class ParamPanel
   /** Add a folder, folders can be nested. */
   addFolder(title: string): IFolder {
     return appendFolder(this, this.folders, this.$body, title)
+  }
+  /** Add a custom html block. */
+  addHtml(html: string | HTMLElement): IHtmlItem {
+    return appendHtml(this, this.$body, html)
   }
   /** Remove a control from the panel. */
   remove(binding: IBinding) {
